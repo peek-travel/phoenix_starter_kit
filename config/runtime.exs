@@ -169,6 +169,20 @@ if config_env() == :prod do
   # uncomment if you need a client secret token
   # client_secret_token: System.fetch_env!("CLIENT_SECRET_TOKEN")
 
+  # ## Restricting paths to known addresses
+  #
+  # Server-to-server endpoints can be limited to the addresses of their callers.
+  # No rules means every path is reachable from everywhere. Behind a proxy, name
+  # the header the proxy sets with the client address ("fly-client-ip" on Fly.io).
+  # See PhoenixStarterKitWeb.Plugs.IPAllowlist for the details.
+  #
+  #     config :phoenix_starter_kit, PhoenixStarterKitWeb.Plugs.IPAllowlist,
+  #       client_ip_header: "fly-client-ip",
+  #       rules: [
+  #         {"/registry/api/*", ["192.0.2.10", "192.0.2.11"]},
+  #         {["/peek-pro/api/on-booking-change"], ["192.0.2.10"]}
+  #       ]
+
   # Configure embedded app URL. This isn't required so we aren't forcing you to
   # set this env var. For some apps it might be though (oauth redirects).
   config :phoenix_starter_kit, embedded_app_url: System.get_env("EMBEDDED_APP_URL")
