@@ -68,6 +68,10 @@ defmodule PhoenixStarterKitWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
+  # Refuses restricted paths from addresses that are not allowed, before the body is
+  # parsed and before any authentication. Does nothing until rules are configured.
+  plug PhoenixStarterKitWeb.Plugs.IPAllowlist
+
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],
     pass: ["*/*"],
