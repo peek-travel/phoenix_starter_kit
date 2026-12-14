@@ -68,9 +68,19 @@ defmodule PhoenixStarterKitWeb.Endpoint do
   plug Plug.RequestId
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
-  # Refuses restricted paths from addresses that are not allowed, before the body is
-  # parsed and before any authentication. Does nothing until rules are configured.
-  plug PhoenixStarterKitWeb.Plugs.IPAllowlist
+  # Limits configured paths to a list of client addresses. It does nothing until
+  # rules are configured. To restrict a path, add rules in config/runtime.exs (it
+  # has a commented example):
+  #
+  #     config :peek_app_sdk, PeekAppSDK.Plugs.IPAllowlist,
+  #       client_ip_header: "fly-client-ip",
+  #       rules: [{"/registry/api/*", ["192.0.2.10", "192.0.2.11"]}]
+  #
+  # A request to a restricted path from another address gets 403. Keep this plug
+  # before Plug.Parsers, so that a refused request is not parsed and does not
+  # reach authentication. See PeekAppSDK.Plugs.IPAllowlist for the rules, the
+  # client address header and the log-only mode.
+  plug PeekAppSDK.Plugs.IPAllowlist
 
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json],

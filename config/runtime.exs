@@ -174,9 +174,10 @@ if config_env() == :prod do
   # Server-to-server endpoints can be limited to the addresses of their callers.
   # No rules means every path is reachable from everywhere. Behind a proxy, name
   # the header the proxy sets with the client address ("fly-client-ip" on Fly.io).
-  # See PhoenixStarterKitWeb.Plugs.IPAllowlist for the details.
+  # The endpoint already has the plug. See PeekAppSDK.Plugs.IPAllowlist for the
+  # details.
   #
-  #     config :phoenix_starter_kit, PhoenixStarterKitWeb.Plugs.IPAllowlist,
+  #     config :peek_app_sdk, PeekAppSDK.Plugs.IPAllowlist,
   #       client_ip_header: "fly-client-ip",
   #       rules: [
   #         {"/registry/api/*", ["192.0.2.10", "192.0.2.11"]},

@@ -80,7 +80,7 @@ Provides health check and usage metrics:
 
 #### Address Restrictions
 
-`PhoenixStarterKitWeb.Plugs.IPAllowlist` runs in the endpoint, before the body is parsed and before the router. It refuses, with 403, requests to configured paths from addresses that are not on the path's list. It is off until rules are configured (`config/runtime.exs` has an example); the module documentation describes the rules, wildcards, the client address header and the log-only mode.
+`PeekAppSDK.Plugs.IPAllowlist`, from `peek_app_sdk`, runs in the endpoint, before the body is parsed and before the router. It refuses, with 403, requests to configured paths from addresses that are not on the path's list. It is off until rules are configured (`config/runtime.exs` has an example); the module documentation describes the rules, wildcards, the client address header and the log-only mode.
 
 #### Key Routes
 
