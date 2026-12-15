@@ -11,8 +11,8 @@
   - After the update, the old `auth_token` links stop working. Users open the app from Peek Pro again.
   - A `/settings?login_token=...` URL copied to a new tab works only while the session cookie has the embed session token. Without it, the tab shows the "Session Expired" page.
   - Update your code: `fetch_partner_user_from_auth_token` is now `fetch_partner_user_from_login_token`. `live_session_data/1` returns `"embed_session_token"`, not `"auth_token"`. `Partners.get_partner_user/1` is removed.
-- **Breaking:** the new plug `PhoenixStarterKitWeb.Plugs.ContentSecurityPolicy` replaces `allow_peek_iframe` in the router. It sets `base-uri 'self'; frame-ancestors 'self' https://*.peek.com https://*.peeklabs.com`.
-  - The list has no ACME or CNG hosts. An app that runs in a frame on other hosts must set them in the `FRAME_ANCESTORS` env var (space-separated) or in `config :phoenix_starter_kit, :frame_ancestors`.
+- **Breaking:** the new plug `PhoenixStarterKitWeb.Plugs.ContentSecurityPolicy` replaces `allow_peek_iframe` in the router. It sets `base-uri 'self'; frame-ancestors 'self' https://*.peek.com https://*.peeklabs.com https://*.acmeticketing.com https://*.acmeticketing.net https://*.acmeticketing.dev`.
+  - The list has the Peek and ACME hosts. It has no CNG hosts. An app that runs in a frame on other hosts must set them in the `FRAME_ANCESTORS` env var (space-separated) or in `config :phoenix_starter_kit, :frame_ancestors`.
 - `config :phoenix, :filter_parameters` is now `["password", "token", "peek-auth"]`. The logs do not show the values of params whose names contain these words.
 - `Sentry.PlugContext` now uses `PhoenixStarterKitWeb.SentryScrubber.scrub_headers/1`. Sentry events do not get the `x-peek-auth` header.
 - The session cookie keeps `same_site: "None"` and `secure: true`, because the iframe needs it.

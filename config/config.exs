@@ -73,9 +73,17 @@ config :sentry, client: PhoenixStarterKit.SentryFinchClient
 # param name that contains it (for example "token" matches "login_token").
 config :phoenix, :filter_parameters, ["password", "token", "peek-auth"]
 
-# Hosts that can show the app in a frame (CSP frame-ancestors), next to 'self'.
+# Hosts that can show the app in a frame (CSP frame-ancestors), next to 'self':
+# Peek (peek.com, peeklabs.com) and ACME (acmeticketing.com prod and sandboxes,
+# acmeticketing.net sandboxes, acmeticketing.dev local stacks).
 # Set FRAME_ANCESTORS (space-separated) to change the list at runtime.
-config :phoenix_starter_kit, :frame_ancestors, ["https://*.peek.com", "https://*.peeklabs.com"]
+config :phoenix_starter_kit, :frame_ancestors, [
+  "https://*.peek.com",
+  "https://*.peeklabs.com",
+  "https://*.acmeticketing.com",
+  "https://*.acmeticketing.net",
+  "https://*.acmeticketing.dev"
+]
 
 # Configure timezone database
 config :elixir, :time_zone_database, Tzdata.TimeZoneDatabase

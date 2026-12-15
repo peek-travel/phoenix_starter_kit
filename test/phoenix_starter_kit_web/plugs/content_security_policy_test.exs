@@ -5,7 +5,8 @@ defmodule PhoenixStarterKitWeb.Plugs.ContentSecurityPolicyTest do
 
   alias PhoenixStarterKitWeb.Plugs.ContentSecurityPolicy
 
-  @policy "base-uri 'self'; frame-ancestors 'self' https://*.peek.com https://*.peeklabs.com"
+  @policy "base-uri 'self'; frame-ancestors 'self' https://*.peek.com https://*.peeklabs.com " <>
+            "https://*.acmeticketing.com https://*.acmeticketing.net https://*.acmeticketing.dev"
 
   test ":browser pipeline sets the policy", %{conn: conn} do
     conn = get(conn, ~p"/")
