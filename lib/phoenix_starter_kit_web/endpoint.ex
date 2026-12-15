@@ -69,8 +69,7 @@ defmodule PhoenixStarterKitWeb.Endpoint do
   plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
 
   # Limits configured paths to a list of client addresses. It does nothing until
-  # rules are configured. To restrict a path, add rules in config/runtime.exs (it
-  # has a commented example):
+  # rules are configured. To restrict a path, add rules in config/runtime.exs:
   #
   #     config :peek_app_sdk, PeekAppSDK.Plugs.IPAllowlist,
   #       client_ip_header: "fly-client-ip",
