@@ -69,6 +69,31 @@ config :phoenix, :json_library, Jason
 
 config :sentry, client: PhoenixStarterKit.SentryFinchClient
 
+# Do not log the values of these request params. Each entry matches every
+# param name that contains it (for example "token" matches "login_token").
+config :phoenix, :filter_parameters, ["password", "token", "peek-auth"]
+
+# Hosts that can show the app in a frame (CSP frame-ancestors), next to 'self':
+# the backoffices of Peek, ACME and CNG (ConnectNGo). The same list as
+# PeekAppSDK.Plugs.PeekAuth.platform_frame_ancestors/0.
+# Set FRAME_ANCESTORS (space-separated) to change the list at runtime.
+# FRAME_ANCESTORS="*" lets each site show the app in a frame (no limit).
+config :phoenix_starter_kit, :frame_ancestors, [
+  # Peek
+  "https://*.peek.com",
+  "https://*.peeklabs.com",
+  # ACME: prod (acmeticketing.com), sandboxes (acmeticketing.net), local stacks (acmeticketing.dev)
+  "https://*.acmeticketing.com",
+  "https://*.acmeticketing.net",
+  "https://*.acmeticketing.dev",
+  # CNG: prod and its staging, demo, qa and training environments
+  "https://*.connectngo.com",
+  "https://*.connectngo-staging.com",
+  "https://*.connectngo-demo.com",
+  "https://*.connectngo-qa.com",
+  "https://*.connectngo-training.com"
+]
+
 # Configure timezone database
 config :elixir, :time_zone_database, Tzdata.TimeZoneDatabase
 
