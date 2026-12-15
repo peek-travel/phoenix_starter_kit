@@ -50,6 +50,7 @@ end
 
 # Optional: the hosts that can show the app in a frame, space-separated.
 # Example: FRAME_ANCESTORS="https://*.peek.com https://app.example.com"
+# FRAME_ANCESTORS="*" lets each site show the app in a frame (no limit).
 # In dev the value comes from .env (Dotenvy), else from the environment.
 frame_ancestors =
   if config_env() == :dev,

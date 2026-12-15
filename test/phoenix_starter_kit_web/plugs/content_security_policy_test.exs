@@ -6,7 +6,9 @@ defmodule PhoenixStarterKitWeb.Plugs.ContentSecurityPolicyTest do
   alias PhoenixStarterKitWeb.Plugs.ContentSecurityPolicy
 
   @policy "base-uri 'self'; frame-ancestors 'self' https://*.peek.com https://*.peeklabs.com " <>
-            "https://*.acmeticketing.com https://*.acmeticketing.net https://*.acmeticketing.dev"
+            "https://*.acmeticketing.com https://*.acmeticketing.net https://*.acmeticketing.dev " <>
+            "https://*.connectngo.com https://*.connectngo-staging.com https://*.connectngo-demo.com " <>
+            "https://*.connectngo-qa.com https://*.connectngo-training.com"
 
   test ":browser pipeline sets the policy", %{conn: conn} do
     conn = get(conn, ~p"/")
@@ -55,5 +57,15 @@ defmodule PhoenixStarterKitWeb.Plugs.ContentSecurityPolicyTest do
     conn = ContentSecurityPolicy.call(build_conn(), ContentSecurityPolicy.init([]))
 
     assert get_resp_header(conn, "content-security-policy") == ["base-uri 'self'; frame-ancestors 'self' https://app.example.com"]
+  end
+
+  test "a \"*\" entry lets each site show the app in a frame" do
+    previous = Application.fetch_env!(:phoenix_starter_kit, :frame_ancestors)
+    on_exit(fn -> Application.put_env(:phoenix_starter_kit, :frame_ancestors, previous) end)
+    Application.put_env(:phoenix_starter_kit, :frame_ancestors, String.split("*"))
+
+    conn = ContentSecurityPolicy.call(build_conn(), ContentSecurityPolicy.init([]))
+
+    assert get_resp_header(conn, "content-security-policy") == ["base-uri 'self'; frame-ancestors 'self' *"]
   end
 end

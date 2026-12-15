@@ -74,15 +74,24 @@ config :sentry, client: PhoenixStarterKit.SentryFinchClient
 config :phoenix, :filter_parameters, ["password", "token", "peek-auth"]
 
 # Hosts that can show the app in a frame (CSP frame-ancestors), next to 'self':
-# Peek (peek.com, peeklabs.com) and ACME (acmeticketing.com prod and sandboxes,
-# acmeticketing.net sandboxes, acmeticketing.dev local stacks).
+# the backoffices of Peek, ACME and CNG (ConnectNGo). The same list as
+# PeekAppSDK.Plugs.PeekAuth.platform_frame_ancestors/0.
 # Set FRAME_ANCESTORS (space-separated) to change the list at runtime.
+# FRAME_ANCESTORS="*" lets each site show the app in a frame (no limit).
 config :phoenix_starter_kit, :frame_ancestors, [
+  # Peek
   "https://*.peek.com",
   "https://*.peeklabs.com",
+  # ACME: prod (acmeticketing.com), sandboxes (acmeticketing.net), local stacks (acmeticketing.dev)
   "https://*.acmeticketing.com",
   "https://*.acmeticketing.net",
-  "https://*.acmeticketing.dev"
+  "https://*.acmeticketing.dev",
+  # CNG: prod and its staging, demo, qa and training environments
+  "https://*.connectngo.com",
+  "https://*.connectngo-staging.com",
+  "https://*.connectngo-demo.com",
+  "https://*.connectngo-qa.com",
+  "https://*.connectngo-training.com"
 ]
 
 # Configure timezone database
